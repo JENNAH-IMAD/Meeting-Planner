@@ -1,157 +1,146 @@
+<div align="center">
+
 # Meeting Planner
 
-> A sleek, full-stack application for managing meeting rooms and reservations — built with a modern React frontend and a secure Spring Boot API.
+**Full-stack app to manage meeting rooms and reservations, with conflict detection, an interactive calendar and dark/light themes**
+
+[![Live demo](https://img.shields.io/badge/demo-meeting--planner--ten.vercel.app-000?style=for-the-badge&logo=vercel&logoColor=white)](https://meeting-planner-ten.vercel.app/)
+
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-4-646CFF?logo=vite&logoColor=white)
+![HeroUI](https://img.shields.io/badge/HeroUI-2.6-000000)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.1-6DB33F?logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
+
+<br>
+
+<img src="docs/screenshots/home-dark.jpg" alt="Meeting Planner home page in dark mode" width="100%">
+
+</div>
+
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [API reference](#api-reference)
+- [Project structure](#project-structure)
+- [Security](#security)
+- [Author](#author)
 
 ---
 
 ## Overview
 
-Meeting Planner streamlines how teams book and manage shared meeting spaces. From a single dashboard, users can browse available rooms, create reservations with real-time conflict detection, and view all upcoming meetings on an interactive calendar. Administrators get full control over rooms and user accounts — all wrapped in a polished, responsive interface with dark and light modes.
+Meeting Planner helps teams book shared meeting spaces. Users browse rooms, book a slot with a live double-booking check and see every upcoming meeting on a calendar. Administrators manage rooms, user accounts and all reservations.
 
 ---
 
 ## Screenshots
 
-> Dark mode · Light mode · Calendar view · Mobile menu
+All screenshots were taken on a local instance with sample data.
+
+| Rooms | Reservations |
+| :---: | :---: |
+| <img src="docs/screenshots/rooms-dark.jpg" alt="Room cards with type and capacity" width="100%"> | <img src="docs/screenshots/reservations-dark.jpg" alt="Reservation cards with past and upcoming status" width="100%"> |
+| **Calendar** | **New booking** |
+| <img src="docs/screenshots/calendar-dark.jpg" alt="Monthly calendar of reservations" width="100%"> | <img src="docs/screenshots/book-dark.jpg" alt="Booking form" width="100%"> |
+| **Users (admin)** | **Sign in** |
+| <img src="docs/screenshots/users-dark.jpg" alt="User management cards" width="100%"> | <img src="docs/screenshots/login-light.jpg" alt="Sign-in page in light mode" width="100%"> |
+
+### Light mode
+
+| Rooms | Calendar |
+| :---: | :---: |
+| <img src="docs/screenshots/rooms-light.jpg" alt="Rooms in light mode" width="100%"> | <img src="docs/screenshots/calendar-light.jpg" alt="Calendar in light mode" width="100%"> |
 
 ---
 
 ## Features
 
-### For All Users
-- **JWT Authentication** — Secure login with role-based access (Admin / User)
-- **Room Browser** — Browse all rooms in a responsive card grid with type and capacity info
-- **Reservation Booking** — Book any room with title, date, start/end time, and notes
-- **Conflict Detection** — Live check prevents double-bookings before you submit
-- **Calendar View** — Interactive month / week / day / agenda views via react-big-calendar
-- **Dark / Light Mode** — Persistent preference saved in localStorage
+### All users
 
-### For Admins
-- **Room Management** — Create, edit, and delete rooms; duplicate detection built-in
-- **User Management** — Create users, assign roles (Admin / User), update or remove accounts
-- **Full Reservation Control** — Edit or delete any reservation in the system
+- **JWT sign-in** with role-based access (`ADMIN` / `USER`) and self-registration.
+- **Room browser**: card grid with room type, capacity and search.
+- **Booking**: title, date, start and end time, room and notes.
+- **Conflict detection**: overlapping bookings for the same room are refused before submission.
+- **Reservations list** with *Past* and *Upcoming* badges and search.
+- **Calendar**: month, week, day and agenda views (react-big-calendar).
+- **Dark / light mode** saved in `localStorage`.
 
-### UI / UX Highlights
-- Glassmorphism cards with hover glow effects
-- Animated page transitions (Framer Motion)
-- Aurora orb backgrounds and shimmer buttons on auth pages
-- Fully responsive — hamburger menu on mobile (HeroUI Navbar)
-- Inter font for clean, professional typography
-- Toast notifications for every action result
+### Administrators
 
----
+- Create, edit and delete rooms (duplicate names are detected).
+- Create users, assign roles, edit or remove accounts.
+- Edit or delete any reservation.
 
-## Tech Stack
+### Interface
 
-### Frontend
-
-| Library | Version | Role |
-|---|---|---|
-| React | 18.2 | UI framework |
-| Vite | 4.3 | Build tool & dev server |
-| HeroUI (`@heroui/react`) | 2.6 | Component library |
-| Tailwind CSS | 3.4 | Utility-first styling |
-| Framer Motion | 11 | Animations & page transitions |
-| Lucide React | latest | Icons |
-| React Router | 6.11 | Client-side routing |
-| Axios | 1.4 | HTTP client with JWT interceptor |
-| react-big-calendar | 1.11 | Calendar component |
-| date-fns | 3.6 | Date formatting & utilities |
-
-### Backend
-
-| Technology | Role |
-|---|---|
-| Spring Boot 3.1 | REST API |
-| Spring Security | Authentication & authorization |
-| JWT (jjwt) | Stateless token auth |
-| Spring Data JPA | ORM layer |
-| MySQL | Relational database |
-| Maven | Build & dependency management |
+- Glassmorphism cards, animated page transitions (Framer Motion) and toast notifications.
+- Responsive navbar with a mobile menu (HeroUI).
 
 ---
 
-## Project Structure
+## Tech stack
 
-```
-Meeting-Planner-main/
-├── README.md
-├── Backend/
-│   └── test/
-│       ├── pom.xml
-│       └── src/main/
-│           ├── java/com/test/
-│           │   ├── controller/       REST controllers
-│           │   ├── service/          Business logic
-│           │   ├── repository/       Spring Data repositories
-│           │   ├── entity/           JPA entities
-│           │   ├── dto/              Data transfer objects
-│           │   └── security/         JWT + Spring Security config
-│           └── resources/
-│               └── application.properties
-└── Frontend/
-    ├── package.json
-    ├── vite.config.js
-    ├── tailwind.config.js
-    ├── postcss.config.js
-    └── src/
-        ├── main.jsx              HeroUIProvider entry point
-        ├── App.jsx               ThemeContext + AnimatedRoutes
-        ├── index.css             Tailwind + custom animations
-        ├── services/
-        │   ├── AuthService.js    Login, logout, role helpers
-        │   ├── RoomService.js    Room CRUD
-        │   ├── Reservation.js    Reservation CRUD
-        │   └── UserService.js    User CRUD + Axios JWT interceptor
-        └── components/
-            ├── Page/
-            │   ├── HeaderComponent.jsx   Navbar + theme toggle
-            │   ├── FooterComponent.jsx   Footer
-            │   ├── HomePage.jsx          Landing page
-            │   └── Scheduler .jsx        react-big-calendar
-            ├── Login.jsx
-            ├── Register.jsx
-            ├── room/
-            │   ├── ListRoom.jsx          Room cards + CRUD modals
-            │   └── AddRoom.jsx           Room form
-            ├── reservation/
-            │   ├── ListReservation.jsx   Reservation cards + modals
-            │   └── AddReservation.jsx    Booking form + conflict check
-            └── User/
-                ├── ListUser.jsx          User cards + modals
-                └── AddUser.jsx           User form
-```
+| Layer | Tools |
+| --- | --- |
+| Frontend | React 18, Vite 4, HeroUI 2.6, Tailwind CSS 3, Framer Motion, React Router 6, Axios, react-big-calendar, date-fns, Lucide icons |
+| Backend | Java 17, Spring Boot 3.1, Spring Security, Spring Data JPA, jjwt, Lombok, Maven |
+| Database | MySQL 8 (MariaDB also works) |
+| Hosting | Vercel for the frontend (`vercel.json`) |
 
 ---
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Node.js v18+
-- Java JDK 17+
-- MySQL 8.0+
-- Maven 3.8+
+- Node.js 18+
+- Java 17+ and Maven 3.8+ (or the bundled `mvnw`)
+- MySQL 8 running on `localhost:3306`
 
-### 1 — Database
+### 1. Database
 
 ```sql
 CREATE DATABASE db_reservation;
 ```
 
-Ensure MySQL is running on `localhost:3306` with credentials `root / root`
-(or update `Backend/test/src/main/resources/application.properties`).
+The default credentials are `root` / `root`. Change them in `Backend/test/src/main/resources/application.properties` if needed.
 
-### 2 — Backend
+### 2. Backend
 
 ```bash
 cd Backend/test
-./mvnw spring-boot:run
+./mvnw spring-boot:run      # on Windows: mvnw.cmd spring-boot:run
 ```
 
-API available at **http://localhost:8080**
+The API starts on **http://localhost:8080** and Hibernate creates the tables.
 
-### 3 — Frontend
+### 3. Roles and first admin
+
+Registration gives every new account the `ROLE_USER` role, so the two roles must exist before the first sign-up:
+
+```sql
+USE db_reservation;
+INSERT INTO roles (name) VALUES ('ROLE_ADMIN'), ('ROLE_USER');
+```
+
+Register an account from the app (or `POST /api/auth/register`), then promote it to administrator:
+
+```sql
+UPDATE users_roles
+SET role_id = (SELECT id FROM roles WHERE name = 'ROLE_ADMIN')
+WHERE user_id = (SELECT id FROM users WHERE username = 'your-username');
+```
+
+### 4. Frontend
 
 ```bash
 cd Frontend
@@ -159,73 +148,84 @@ npm install
 npm run dev
 ```
 
-App available at **http://localhost:3000**
+The app opens on **http://localhost:3000**. API URLs are set in `Frontend/src/services/*.js` (`http://localhost:8080/api/...`).
+
+### Configuration
+
+| Key (`application.properties`) | Purpose |
+| --- | --- |
+| `spring.datasource.url` | MySQL connection (`jdbc:mysql://localhost:3306/db_reservation`) |
+| `spring.datasource.username` / `password` | Database credentials |
+| `spring.jpa.hibernate.ddl-auto` | `update`: tables are created and updated automatically |
+| `app.jwt-secret` | Secret used to sign tokens (replace it outside local use) |
+| `app.jwt-expiration-milliseconds` | Token lifetime (7 days by default) |
 
 ---
 
-## API Reference
+## API reference
 
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | Public | Register new account |
-| POST | `/api/auth/login` | Public | Login, receive JWT |
-| GET | `/api/rooms` | User | List all rooms |
-| POST | `/api/rooms` | Admin | Create room |
-| PUT | `/api/rooms/{id}` | Admin | Update room |
-| DELETE | `/api/rooms/{id}` | Admin | Delete room |
-| GET | `/api/reservations` | User | List all reservations |
-| POST | `/api/reservations` | User | Create reservation |
-| PUT | `/api/reservations/{id}` | User | Update reservation |
-| DELETE | `/api/reservations/{id}` | User | Delete reservation |
-| GET | `/api/users` | User | List all users |
-| POST | `/api/users` | Admin | Create user |
-| PUT | `/api/users/{id}` | Admin | Update user |
-| DELETE | `/api/users/{id}` | Admin | Delete user |
+Every endpoint except `/api/auth/**` expects an `Authorization: Bearer <token>` header. Times use the `HH:mm` format and dates `yyyy-MM-dd`.
 
----
+| Method | Endpoint | Role | Description |
+| --- | --- | --- | --- |
+| POST | `/api/auth/register` | Public | Create an account |
+| POST | `/api/auth/login` | Public | Sign in and receive a JWT |
+| GET | `/api/rooms` | User | List rooms |
+| POST / PUT / DELETE | `/api/rooms`, `/api/rooms/{id}` | Admin | Manage rooms |
+| GET | `/api/reservations` | User | List reservations |
+| POST | `/api/reservations` | User | Create a reservation |
+| PUT / DELETE | `/api/reservations/{id}` | Admin | Update or delete a reservation |
+| GET | `/api/users` | User | List users |
+| POST / PUT / DELETE | `/api/users`, `/api/users/{id}` | Admin | Manage users |
 
-## Configuration
+Example:
 
-### Backend — `application.properties`
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/db_reservation
-spring.datasource.username=root
-spring.datasource.password=root
-spring.jpa.hibernate.ddl-auto=update
-jwt.secret=your-secret-key
+```bash
+curl -X POST http://localhost:8080/api/reservations \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"title":"Sprint planning","dateMeeting":"2026-12-18","timeMeetingStart":"09:00","timeMeetingEnd":"10:30","room":"Atlas - Conference","createdBy":"admin","description":"Next sprint"}'
 ```
 
-### Frontend — `vite.config.js`
-
-Dev server runs on **port 3000** and proxies `/api/**` requests to the Spring Boot backend on port **8080**.
-
 ---
 
-## Design Tokens
+## Project structure
 
-| Token | Value |
-|---|---|
-| Primary | Blue `#3b82f6` |
-| Accent | Cyan `#06b6d4` |
-| Font | Inter (Google Fonts) |
-| Dark background | `slate-900 → blue-950 → slate-900` |
-| Light background | `slate-100 → blue-50 → cyan-50` |
-| Card style | Glassmorphism — `bg-white/5 backdrop-blur-xl` |
-| Border | `border border-white/10` (dark) / `border-slate-200` (light) |
+```text
+Meeting-Planner/
+├── Backend/test/                    # Spring Boot API
+│   ├── pom.xml
+│   └── src/main/java/com/test/
+│       ├── controller/              # Auth, rooms, reservations, users
+│       ├── service/                 # Business logic
+│       ├── repository/              # Spring Data repositories
+│       ├── entity/                  # User, Role, Room, Reservation
+│       ├── dto/                     # Request and response objects
+│       ├── security/                # JWT filter and provider
+│       └── config/                  # Spring Security configuration
+├── Frontend/                        # React app
+│   └── src/
+│       ├── App.jsx                  # Routes and theme context
+│       ├── services/                # Axios calls to the API
+│       └── components/
+│           ├── Page/                # Header, footer, home, calendar
+│           ├── room/                # Room list and form
+│           ├── reservation/         # Reservation list and booking form
+│           └── User/                # User list and form
+├── docs/screenshots/                # Images used in this README
+└── vercel.json                      # Frontend build for Vercel
+```
 
 ---
 
 ## Security
 
-- Passwords hashed with **BCrypt**
-- Stateless JWT — no server-side sessions
-- CORS restricted to `http://localhost:3000`
-- Role-based endpoint protection via Spring Security
-- Frontend protected routes redirect unauthenticated users to `/login`
+- Passwords hashed with **BCrypt**.
+- Stateless JWT authentication, no server session.
+- Method-level role checks with `@PreAuthorize`.
+- Protected frontend routes redirect to `/login` when signed out.
 
 ---
 
-## License
+## Author
 
-MIT — see [LICENSE](LICENSE) for details.
+**Imad Jennah** · [GitHub](https://github.com/JENNAH-IMAD) · [LinkedIn](https://www.linkedin.com/in/imad-jennah/)
